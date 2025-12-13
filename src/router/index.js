@@ -84,12 +84,7 @@ export const asyncRoutes = [
         name: 'ScreensAll',
         meta: { title: 'routes.screens.all', roles: ['user'] }
       },
-      {
-        path: 'enrollment-codes',
-        component: () => import('@/views/screens/EnrollmentCodes.vue'),
-        name: 'EnrollmentCodes',
-        meta: { title: 'routes.screens.enrollment_codes', roles: ['user'] }
-      }
+      // Enrollment codes page removed from user portal
       // If you add more (e.g., Details), keep child paths relative (no leading slash)
       // {
       //   path: 'details/:id(\\d+)',
@@ -123,6 +118,23 @@ export const asyncRoutes = [
         meta: { title: 'app.menu.media', roles: ['user'] }
       }
       // Additional content children can be added here
+    ]
+  },
+
+  // Supervisors (user can create supervisors)
+  {
+    path: '/supervisors',
+    component: Layout,
+    redirect: '/supervisors/create',
+    name: 'Supervisors',
+    meta: { title: 'routes.supervisors.root', icon: 'el-icon-user', roles: ['user'] },
+    children: [
+      {
+        path: 'create',
+        component: () => import('@/views/supervisors/Create.vue'),
+        name: 'SupervisorCreate',
+        meta: { title: 'routes.supervisors.create', roles: ['user'] }
+      }
     ]
   },
 

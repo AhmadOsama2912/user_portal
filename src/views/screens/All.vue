@@ -4,16 +4,7 @@
     <!-- Filters -->
     <el-card shadow="never" class="mb-3">
       <div class="filters">
-        <el-select
-          v-model="ui.customerId"
-          :placeholder="$t('app.tv.filters.customer')"
-          clearable
-          filterable
-          style="width:260px"
-          class="mr-2"
-        >
-          <el-option v-for="c in customers" :key="c.id" :label="c.name" :value="c.id" />
-        </el-select>
+        <!-- Customer filter removed for user portal (users only manage their own screens) -->
 
         <el-input
           v-model="ui.serial"
@@ -146,13 +137,7 @@
                 >
                   {{ isRTL ? 'للمحدد فقط' : 'To selected screens' }}
                 </el-dropdown-item>
-                <el-dropdown-item
-                  icon="el-icon-office-building"
-                  :disabled="!ui.customerId"
-                  @click.native="assignToCompany"
-                >
-                  {{ isRTL ? 'لكل شاشات الشركة' : 'To company screens' }}
-                </el-dropdown-item>
+                <!-- Removed assign to company option -->
                 <el-dropdown-item
                   icon="el-icon-s-operation"
                   @click.native="assignToAll"
@@ -267,15 +252,16 @@
 
 <script>
 import { listScreens as apiListTVs } from '@/api/screens'
-import { listCustomers } from '@/api/customers'
+// Customer list removed: user portal does not load other customers
+// import { listCustomers } from '@/api/customers'
 import { listPlaylists } from '@/api/playlists'
 
 import {
   assignPlaylistToScreensAdmin,
-  assignPlaylistToCompanyScreensAdmin,
+  // assignPlaylistToCompanyScreensAdmin, // removed
   assignPlaylistToAllScreensAdmin,
-  broadcastScreensConfigAdmin,
-  broadcastCompanyConfigAdmin
+  broadcastScreensConfigAdmin
+  // broadcastCompanyConfigAdmin // removed
 } from '@/api/playlists'
 
 const MAX_PREVIEW = 8
@@ -289,14 +275,14 @@ export default {
       total: 0,
       q: { page: 1, per_page: 20, sort_by: 'created_at', sort_dir: 'desc' },
       ui: {
-        customerId: null,
+        // Removed customerId because users can only view their own screens
         serial: '',
         online: null,
         range: null,
         sortKey: 'created_at',
         sortDir: 'desc'
       },
-      customers: [],
+      // customers: [] removed
       playlists: [],
       bulkPlaylistId: null,
       bulkLoadingPl: false,
@@ -320,24 +306,16 @@ export default {
       return this.selectedTVs.slice(0, this.maxPreview)
     },
     hasBulkBar() {
-      return this.selectedTVsIds.length > 0 || !!this.ui.customerId
+      // Bulk bar appears only when screens are selected
+      return this.selectedTVsIds.length > 0
     }
   },
   created() {
-    this.loadCustomers()
     this.loadPlaylists()
     this.fetch()
   },
   methods: {
-    async loadCustomers() {
-      try {
-        const res = await listCustomers({ page: 1, per_page: 100 })
-        const payload = res?.data?.data || res?.data || res
-        this.customers = Array.isArray(payload) ? payload : []
-      } catch {
-        this.customers = []
-      }
-    },
+    // loadCustomers removed
     async loadPlaylists() {
       this.bulkLoadingPl = true
       try {
@@ -359,7 +337,6 @@ export default {
         sort_by: sortBy,
         sort_dir: sortDir
       }
-      if (this.ui.customerId) p.customer_id = this.ui.customerId
       if (this.ui.serial) p.serial = this.ui.serial
       if (this.ui.online === '1' || this.ui.online === '0') p.online = this.ui.online
       if (this.ui.range && this.ui.range.length === 2) {
@@ -407,7 +384,8 @@ export default {
     resetFilters() {
       this.q.page = 1
       this.q.per_page = 20
-      this.ui = { customerId: null, serial: '', online: null, range: null, sortKey: 'created_at', sortDir: 'desc' }
+      // Reset UI filters (customerId removed)
+      this.ui = { serial: '', online: null, range: null, sortKey: 'created_at', sortDir: 'desc' }
       this.selectedTVsIds = []
       this.selectAllOnPage = false
       this.fetch()
@@ -459,19 +437,7 @@ export default {
       }
     },
     async assignToCompany() {
-      if (!this.bulkPlaylistId || !this.ui.customerId) {
-        return this.$message.warning(this.isRTL ? 'اختر الشركة والقائمة' : 'Pick company and playlist')
-      }
-      this.bulkAssigning = true
-      try {
-        await assignPlaylistToCompanyScreensAdmin(this.ui.customerId, { playlist_id: this.bulkPlaylistId })
-        this.$message.success(this.isRTL ? 'تم التعيين لكل شاشات الشركة' : 'Assigned to company screens')
-        await this.fetch()
-      } catch {
-        this.$message.error(this.isRTL ? 'فشل تعيين الشركة' : 'Failed to assign to company')
-      } finally {
-        this.bulkAssigning = false
-      }
+      // Removed assignToCompany: user portal does not support assigning playlists by company
     },
     async assignToAll() {
       if (!this.bulkPlaylistId) {
@@ -495,12 +461,10 @@ export default {
       try {
         if (this.selectedTVsIds.length) {
           await broadcastScreensConfigAdmin({ screen_ids: this.selectedTVsIds })
-        } else if (this.ui.customerId) {
-          await broadcastCompanyConfigAdmin(this.ui.customerId)
+          this.$message.success(this.isRTL ? 'تم الإرسال' : 'Broadcast sent')
         } else {
-          return this.$message.warning(this.isRTL ? 'اختر شاشات أو شركة للبث' : 'Pick screens or a company')
+          return this.$message.warning(this.isRTL ? 'اختر شاشات أولاً' : 'Pick screens first')
         }
-        this.$message.success(this.isRTL ? 'تم الإرسال' : 'Broadcast sent')
       } catch {
         this.$message.error(this.isRTL ? 'فشل الإرسال' : 'Broadcast failed')
       } finally {

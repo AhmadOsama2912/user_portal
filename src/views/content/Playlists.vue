@@ -8,16 +8,7 @@
           <span class="brand-chip__text">{{ $t('content.brand') }}</span>
         </div>
 
-        <el-select
-          v-model="filters.customer_id"
-          filterable
-          clearable
-          :placeholder="$t('content.select_customer')"
-          class="topbar-select"
-          @change="loadPlaylists"
-        >
-          <el-option v-for="c in customers" :key="c.id" :label="c.name" :value="c.id" />
-        </el-select>
+        <!-- Customer selector removed: user can only manage their own playlists -->
 
         <el-input
           v-model.trim="draft.newPlaylistName"
@@ -254,7 +245,6 @@
 </template>
 
 <script>
-import { listCustomers } from '@/api/customers'
 import {
   listPlaylists, showPlaylist, createPlaylist as apiCreatePlaylist,
   updatePlaylist, deletePlaylist as apiDeletePlaylist,
@@ -268,7 +258,7 @@ export default {
   name: 'PlaylistsOnly',
   data() {
     return {
-      customers: [],
+      // customers: [] removed – user can only manage their own playlists
       playlists: [],
       items: [],
       loading: { playlists: false, items: false },
@@ -276,7 +266,8 @@ export default {
       creatingItem: false,
       refreshing: false,
       dirtyOrder: false,
-      filters: { customer_id: null },
+      // filters removed: no customer filtering in user portal
+      filters: {},
       draft: { newPlaylistName: '', url: { type: 'image', src: '', duration: 8 }},
       ui: { addUrlOpen: false },
       itemsDlg: { open: false, playlist: null },
@@ -289,7 +280,6 @@ export default {
     }
   },
   created() {
-    this.loadCustomers()
     this.loadPlaylists()
   },
   beforeDestroy() {
@@ -320,21 +310,13 @@ export default {
       return MEDIA_HOST + '/' + normalized
     },
 
-    async loadCustomers() {
-      try {
-        const res = await listCustomers({ page: 1, per_page: 100 })
-        const root = res && res.data ? res.data : res
-        this.customers = Array.isArray(root && root.data) ? root.data : (Array.isArray(root) ? root : [])
-      } catch (e) {
-        this.$message.error(this.$t('content.msg.load_playlists_fail'))
-      }
-    },
+    // loadCustomers removed – user portal does not support switching customers
 
     async loadPlaylists() {
       this.loading.playlists = true
       try {
         const params = { page: 1, per_page: 100 }
-        if (this.filters.customer_id) params.customer_id = this.filters.customer_id
+        // No customer filter: always fetch playlists for the current company
         const res = await listPlaylists(params)
         const root = res && res.data ? res.data : res
         const rows = Array.isArray(root && root.data) ? root.data : (Array.isArray(root) ? root : [])
@@ -353,7 +335,7 @@ export default {
       this.creating = true
       try {
         const payload = { name: this.draft.newPlaylistName }
-        if (this.filters.customer_id) payload.customer_id = this.filters.customer_id
+        // Always create playlist for current user/company
         await apiCreatePlaylist(payload)
         this.draft.newPlaylistName = ''
         await this.loadPlaylists()

@@ -32,6 +32,11 @@
       "playlists": "Playlists",
       "customers": "Customers",
       "apps": "Apps"
+    ,
+    "active_screens": "Active Screens",
+    "offline_screens": "Offline Screens",
+    "supervisors": "Supervisors",
+    "media": "Media Items"
     },
     "charts": {
       "onlineOffline": "Online vs Offline",
@@ -208,6 +213,10 @@
     "refresh": "Refresh"
   },
 
+  "supervisors": {
+    "create_title": "Add Supervisor"
+  },
+
   "packages": {
     "title": "Packages",
     "all": "Packages",
@@ -294,7 +303,7 @@
     "published": "Published",
     "default": "Default",
     "empty_title": "No playlists yet",
-    "empty_sub": "Pick a customer (optional) and create a playlist above.",
+    "empty_sub": "Create a playlist using the form above.",
     "btn": {
       "refresh": "Refresh",
       "rename": "Rename",
@@ -359,6 +368,10 @@
     "users": {
       "root": "Users",
       "index": "User Management"
+    },
+    "supervisors": {
+      "root": "Supervisors",
+      "create": "Add Supervisor"
     },
     "packages": {
       "root": "Packages",
