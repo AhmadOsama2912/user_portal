@@ -128,6 +128,8 @@
     "create": "إضافة شاشة",
     "edit": "تعديل الشاشة",
     "details": "تفاصيل الشاشة",
+    "no_tvs": "لا توجد شاشات بعد",
+    "check_tv": "تحقق من أجهزتك",
     "enrollment_codes": "رموز التسجيل"
   },
 
@@ -135,8 +137,75 @@
     "all": "جميع قوائم التشغيل",
     "create": "إضافة قائمة تشغيل",
     "edit": "تعديل قائمة التشغيل",
-    "details": "تفاصيل قائمة التشغيل"
+    "details": "تفاصيل قائمة التشغيل",
+    "new_playlist_ph": "اسم قائمة التشغيل الجديدة",
+    "btn": {
+      "refresh": "تحديث",
+      "rename": "إعادة تسمية",
+      "publish": "نشر",
+      "set_default": "تعيين كافتراضي",
+      "delete": "حذف",
+      "open": "فتح",
+      "add_file": "إضافة ملف",
+      "add_url": "إضافة رابط",
+      "cancel": "إلغاء",
+      "add": "إضافة",
+      "save": "حفظ",
+      "close": "إغلاق",
+      "save_order": "حفظ الترتيب",
+      "refresh_ver": "تحديث الإصدار"
+    },
+    "playlists": "قوائم التشغيل",
+    "items": "{n} عنصر",
+    "ago_s": "قبل {n} ثانية",
+    "ago_m": "قبل {n} دقيقة",
+    "ago_h": "قبل {n} ساعة",
+    "ago_d": "قبل {n} يوم",
+    "published": "منشورة",
+    "default": "افتراضية",
+    "empty_title": "لا توجد قوائم تشغيل بعد",
+    "empty_sub": "أنشئ قائمة تشغيل باستخدام النموذج أعلاه.",
+    "dlg": {
+      "title_prefix": "قائمة التشغيل: ",
+      "type": "النوع",
+      "preview": "معاينة",
+      "source": "المصدر",
+      "duration": "المدة",
+      "order": "الترتيب",
+      "actions": "الإجراءات",
+      "seconds": "ث",
+      "video_len": "مدة الفيديو",
+      "confirm_delete_item": "هل تريد حذف هذا العنصر؟",
+      "confirm_delete_pl": "هل تريد حذف قائمة التشغيل هذه؟ لا يمكن التراجع عن ذلك.",
+      "rename_title": "إعادة تسمية قائمة التشغيل",
+      "rename_prompt": "الاسم الجديد",
+      "image": "صورة",
+      "video": "فيديو"
+    },
+    "msg": {
+      "renamed": "تمت إعادة التسمية",
+      "published": "تم النشر",
+      "set_default": "تم تعيينها كافتراضية",
+      "deleted": "تم الحذف",
+      "item_added": "تمت إضافة العنصر",
+      "saved": "تم الحفظ",
+      "order_saved": "تم حفظ الترتيب",
+      "version_refreshed": "تم تحديث الإصدار",
+      "load_playlists_fail": "فشل تحميل قوائم التشغيل",
+      "load_items_fail": "فشل تحميل العناصر",
+      "create_fail": "فشل إنشاء قائمة تشغيل",
+      "rename_fail": "فشل إعادة تسمية قائمة التشغيل",
+      "publish_fail": "فشل النشر",
+      "set_default_fail": "فشل تعيين القائمة كافتراضية",
+      "delete_fail": "فشل حذف قائمة التشغيل",
+      "upload_fail": "فشل الرفع",
+      "add_url_fail": "فشل إضافة الرابط",
+      "save_fail": "فشل الحفظ",
+      "save_order_fail": "فشل حفظ الترتيب",
+      "refresh_ver_fail": "فشل تحديث الإصدار"
+    }
   },
+
 
   "contents": {
     "all": "جميع المحتويات",
@@ -214,8 +283,21 @@
   },
 
   "supervisors": {
-    "create_title": "إضافة مشرف"
+    "create_title": "إضافة مشرف",
+    "manager_full_access": "مدير - وصول كامل",
+    "abilities": {
+      "title": "صلاحيات المشرف",
+      "hint": "اختر الصلاحيات التي سيتم منحها لهذا المشرف.",
+      "content_change": "تغيير المحتوى",
+      "devices_assign": "تعيين الأجهزة",
+      "content_add": "إضافة محتوى",
+      "bulk_action": "إرسال إجراءات جماعية",
+      "change_content": "تغيير المحتوى",
+      "assign_devices": "تعيين الأجهزة",
+      "add_content": "إضافة محتوى"
+    }
   },
+
 
   "packages": {
     "title": "الحزم",
@@ -462,7 +544,16 @@
     "password": "كلمة المرور",
     "confirm_password": "تأكيد كلمة المرور",
     "optional": "اختياري",
-    "clear": "مسح"
+    "clear": "مسح",
+    "reset": "إعادة تعيين",
+    "refresh": "تحديث",
+    "loading": "جارٍ التحميل...",
+    "select": "اختر",
+    "select_placeholder": "اختر...",
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    }
   },
   "validation": {
     "required": "هذا الحقل مطلوب",

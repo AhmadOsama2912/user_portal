@@ -215,6 +215,22 @@ export default {
       previewLogo: ''
     }
   },
+  computed: {
+    // Determine whether the current locale is RTL (Arabic).
+    isRTL() {
+      if (this.$i18n && this.$i18n.locale) {
+        return this.$i18n.locale === 'ar'
+      }
+      if (typeof window !== 'undefined') {
+        try {
+          return (localStorage.getItem('madar_locale') || 'ar') === 'ar'
+        } catch (e) {
+          return false
+        }
+      }
+      return true
+    }
+  },
   created() {
     this.fetch()
     this.loadPackages()
@@ -404,20 +420,6 @@ export default {
         err?.message ||
         fallback
       )
-    }
-  },
-  computed: {
-    // Determine whether the current locale is RTL (Arabic).
-    isRTL() {
-      if (this.$i18n && this.$i18n.locale) {
-        return this.$i18n.locale === 'ar'
-      }
-      if (typeof window !== 'undefined') {
-        try {
-          return (localStorage.getItem('madar_locale') || 'ar') === 'ar'
-        } catch (e) {}
-      }
-      return true
     }
   }
 }

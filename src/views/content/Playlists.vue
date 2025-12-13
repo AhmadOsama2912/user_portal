@@ -3,27 +3,24 @@
     <!-- ======= TOP BAR ======= -->
     <div class="topbar">
       <div class="topbar__left">
-        <div class="brand-chip">
+        <!-- <div class="brand-chip">
           <span class="dot" />
-          <span class="brand-chip__text">{{ $t('content.brand') }}</span>
-        </div>
-
-        <!-- Customer selector removed: user can only manage their own playlists -->
+        </div> -->
 
         <el-input
           v-model.trim="draft.newPlaylistName"
-          :placeholder="$t('content.new_playlist_ph')"
+          :placeholder="$t('playlists.new_playlist_ph')"
           class="ml-1 topbar-input"
           @keyup.enter.native="createPlaylist"
         />
         <el-button type="primary" class="ml-1" :loading="creating" @click="createPlaylist">
-          {{ $t('content.create') }}
+          {{ $t('playlists.create') }}
         </el-button>
       </div>
 
       <div class="topbar__right">
         <el-button icon="el-icon-refresh" :loading="loading.playlists" @click="loadPlaylists">
-          {{ $t('content.btn.refresh') }}
+          {{ $t('playlists.btn.refresh') }}
         </el-button>
       </div>
     </div>
@@ -32,14 +29,14 @@
     <el-row :gutter="16">
       <el-col :span="24">
         <div class="section-title">
-          {{ $t('content.playlists') }}
+          {{ $t('playlists.playlists') }}
           <span v-if="playlists.length" class="section-sub">({{ playlists.length }})</span>
         </div>
 
         <div v-if="!playlists.length" class="empty">
           <div class="empty__icon"><i class="el-icon-video-camera" /></div>
-          <div class="empty__title">{{ $t('content.empty_title') }}</div>
-          <div class="empty__sub">{{ $t('content.empty_sub') }}</div>
+          <div class="empty__title">{{ $t('playlists.empty_title') }}</div>
+          <div class="empty__sub">{{ $t('playlists.empty_sub') }}</div>
         </div>
 
         <div v-else class="playlist-grid">
@@ -66,8 +63,8 @@
               <div class="pl-cover-overlay" />
 
               <div class="pl-cover-top">
-                <el-tag v-if="pl.is_default" size="mini" type="info">{{ $t('content.default') }}</el-tag>
-                <el-tag v-if="pl.published_at" size="mini" type="success">{{ $t('content.published') }}</el-tag>
+                <el-tag v-if="pl.is_default" size="mini" type="info">{{ $t('playlists.default') }}</el-tag>
+                <el-tag v-if="pl.published_at" size="mini" type="success">{{ $t('playlists.published') }}</el-tag>
               </div>
 
               <div class="pl-cover-bottom">
@@ -108,14 +105,14 @@
             <!-- Actions -->
             <div class="pl-actions">
               <div class="actions-left">
-                <el-button size="mini" @click="renamePlaylist(pl)">{{ $t('content.btn.rename') }}</el-button>
-                <el-button size="mini" type="success" plain @click="publish(pl)">{{ $t('content.btn.publish') }}</el-button>
-                <el-button size="mini" plain @click="setDefault(pl)">{{ $t('content.btn.set_default') }}</el-button>
-                <el-button size="mini" type="danger" plain @click="removePlaylist(pl)">{{ $t('content.btn.delete') }}</el-button>
+                <el-button size="mini" @click="renamePlaylist(pl)">{{ $t('playlists.btn.rename') }}</el-button>
+                <el-button size="mini" type="success" plain @click="publish(pl)">{{ $t('playlists.btn.publish') }}</el-button>
+                <el-button size="mini" plain @click="setDefault(pl)">{{ $t('playlists.btn.set_default') }}</el-button>
+                <el-button size="mini" type="danger" plain @click="removePlaylist(pl)">{{ $t('playlists.btn.delete') }}</el-button>
               </div>
               <div class="actions-right">
                 <el-button size="mini" type="primary" class="open-btn" @click="openItems(pl)">
-                  {{ $t('content.btn.open') }}
+                  {{ $t('playlists.btn.open') }}
                 </el-button>
               </div>
             </div>
@@ -127,7 +124,7 @@
     <!-- ======= ITEMS DIALOG ======= -->
     <el-dialog
       :visible.sync="itemsDlg.open"
-      :title="$t('content.dlg.title_prefix') + (itemsDlg.playlist ? itemsDlg.playlist.name : '')"
+      :title="$t('playlists.dlg.title_prefix') + (itemsDlg.playlist ? itemsDlg.playlist.name : '')"
       width="90%"
       top="6vh"
       :append-to-body="true"
@@ -144,7 +141,7 @@
           :on-change="onUploadChange"
           accept="image/*,video/*"
         >
-          <el-button icon="el-icon-plus">{{ $t('content.btn.add_file') }}</el-button>
+          <el-button icon="el-icon-plus">{{ $t('playlists.btn.add_file') }}</el-button>
         </el-upload>
 
         <el-popover v-model="ui.addUrlOpen" placement="bottom" width="360" trigger="click" :append-to-body="true">
@@ -163,20 +160,20 @@
                 :step="1"
                 class="ml-1"
                 controls-position="right"
-                :label="$t('content.dlg.seconds')"
+                :label="$t('playlists.dlg.seconds')"
               />
             </div>
             <div class="actions">
-              <el-button @click="ui.addUrlOpen = false">{{ $t('content.btn.cancel') }}</el-button>
-              <el-button type="primary" :loading="creatingItem" @click="addUrl">{{ $t('content.btn.add') }}</el-button>
+              <el-button @click="ui.addUrlOpen = false">{{ $t('playlists.btn.cancel') }}</el-button>
+              <el-button type="primary" :loading="creatingItem" @click="addUrl">{{ $t('playlists.btn.add') }}</el-button>
             </div>
           </div>
-          <el-button slot="reference">{{ $t('content.btn.add_url') }}</el-button>
+          <el-button slot="reference">{{ $t('playlists.btn.add_url') }}</el-button>
         </el-popover>
 
         <div class="flex-spacer" />
-        <el-button :loading="refreshing" @click="refreshVersion">{{ $t('content.btn.refresh_ver') }}</el-button>
-        <el-button type="primary" plain :disabled="!dirtyOrder" @click="saveOrder">{{ $t('content.btn.save_order') }}</el-button>
+        <el-button :loading="refreshing" @click="refreshVersion">{{ $t('playlists.btn.refresh_ver') }}</el-button>
+        <el-button type="primary" plain :disabled="!dirtyOrder" @click="saveOrder">{{ $t('playlists.btn.save_order') }}</el-button>
       </div>
 
       <el-table v-loading="loading.items" :data="items" border class="items-table" :class="{ rtl: isRTL }">
@@ -184,7 +181,7 @@
           <template slot-scope="{ $index }">{{ $index + 1 }}</template>
         </el-table-column>
 
-        <el-table-column :label="$t('content.dlg.preview')" width="140">
+        <el-table-column :label="$t('playlists.dlg.preview')" width="140">
           <template slot-scope="{ row }">
             <div class="preview">
               <img v-if="row.type === 'image'" :src="resolveUrl(row.src)" alt="">
@@ -193,9 +190,9 @@
           </template>
         </el-table-column>
 
-        <el-table-column prop="type" :label="$t('content.dlg.type')" width="120" />
+        <el-table-column prop="type" :label="$t('playlists.dlg.type')" width="120" />
 
-        <el-table-column :label="$t('content.dlg.source')">
+        <el-table-column :label="$t('playlists.dlg.source')">
           <template slot-scope="{ row }">
             <a :href="resolveUrl(row.src)" target="_blank" rel="noopener" class="mono">
               {{ resolveUrl(row.src) }}
@@ -203,24 +200,24 @@
           </template>
         </el-table-column>
 
-        <el-table-column :label="$t('content.dlg.duration')" width="200">
+        <el-table-column :label="$t('playlists.dlg.duration')" width="200">
           <template slot-scope="{ row }">
             <div v-if="row.type === 'image'">
               <el-input-number v-model="row.duration" :min="1" :max="3600" :step="1" controls-position="right" />
-              <span class="muted ml-1">{{ $t('content.dlg.seconds') }}</span>
+              <span class="muted ml-1">{{ $t('playlists.dlg.seconds') }}</span>
             </div>
-            <div v-else class="muted">{{ $t('content.dlg.video_len') }}</div>
+            <div v-else class="muted">{{ $t('playlists.dlg.video_len') }}</div>
           </template>
         </el-table-column>
 
-        <el-table-column :label="$t('content.dlg.order')" width="140">
+        <el-table-column :label="$t('playlists.dlg.order')" width="140">
           <template slot-scope="{ $index }">
             <el-button size="mini" icon="el-icon-arrow-up" :disabled="$index === 0" @click="moveItem($index, -1)" />
             <el-button size="mini" icon="el-icon-arrow-down" :disabled="$index === items.length - 1" @click="moveItem($index, +1)" />
           </template>
         </el-table-column>
 
-        <el-table-column :label="$t('content.dlg.actions')" width="160" fixed="right">
+        <el-table-column :label="$t('playlists.dlg.actions')" width="160" fixed="right">
           <template slot-scope="{ row }">
             <el-button
               size="mini"
@@ -230,15 +227,15 @@
               :loading="row._saving === true"
               @click="saveItem(row)"
             >
-              {{ $t('content.btn.save') }}
+              {{ $t('playlists.btn.save') }}
             </el-button>
-            <el-button size="mini" type="danger" plain @click="deleteItem(row)">{{ $t('content.btn.delete') }}</el-button>
+            <el-button size="mini" type="danger" plain @click="deleteItem(row)">{{ $t('playlists.btn.delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
 
       <span slot="footer" class="dialog-footer">
-        <el-button @click="itemsDlg.open = false">{{ $t('content.btn.close') }}</el-button>
+        <el-button @click="itemsDlg.open = false">{{ $t('playlists.btn.close') }}</el-button>
       </span>
     </el-dialog>
   </div>
@@ -289,14 +286,14 @@ export default {
     // i18n helpers
     tItems(n) {
       const count = this.count(n)
-      return this.$t('content.items', { n: count })
+      return this.$t('playlists.items', { n: count })
     },
     tAgo(dt) {
       const s = Math.max(1, Math.round((Date.now() - new Date(dt).getTime()) / 1000))
-      if (s < 60) return this.$t('content.ago_s', { n: s })
-      const m = Math.round(s / 60); if (m < 60) return this.$t('content.ago_m', { n: m })
-      const h = Math.round(m / 60); if (h < 24) return this.$t('content.ago_h', { n: h })
-      return this.$t('content.ago_d', { n: Math.round(h / 24) })
+      if (s < 60) return this.$t('playlists.ago_s', { n: s })
+      const m = Math.round(s / 60); if (m < 60) return this.$t('playlists.ago_m', { n: m })
+      const h = Math.round(m / 60); if (h < 24) return this.$t('playlists.ago_h', { n: h })
+      return this.$t('playlists.ago_d', { n: Math.round(h / 24) })
     },
 
     // Keeps Element-UI Upload happy while we upload manually
@@ -323,7 +320,7 @@ export default {
         rows.forEach(r => { r._thumbs = null; r._carouselIdx = 0; this.stopCarousel(r) })
         this.playlists = rows
       } catch (e) {
-        this.$message.error(this.$t('content.msg.load_playlists_fail'))
+        this.$message.error(this.$t('playlists.msg.load_playlists_fail'))
         this.playlists = []
       } finally {
         this.loading.playlists = false
@@ -340,7 +337,7 @@ export default {
         this.draft.newPlaylistName = ''
         await this.loadPlaylists()
       } catch (e) {
-        this.$message.error(this.$t('content.msg.create_fail'))
+        this.$message.error(this.$t('playlists.msg.create_fail'))
       } finally {
         this.creating = false
       }
@@ -348,44 +345,44 @@ export default {
 
     async renamePlaylist(pl) {
       try {
-        const ret = await this.$prompt(this.$t('content.dlg.rename_prompt'), this.$t('content.dlg.rename_title'), { inputValue: pl.name })
+        const ret = await this.$prompt(this.$t('playlists.dlg.rename_prompt'), this.$t('playlists.dlg.rename_title'), { inputValue: pl.name })
         if (!ret || !ret.value) return
         await updatePlaylist(pl.id, { name: ret.value })
-        this.$message.success(this.$t('content.msg.renamed'))
+        this.$message.success(this.$t('playlists.msg.renamed'))
         await this.loadPlaylists()
       } catch (e) {
-        this.$message.error(this.$t('content.msg.rename_fail'))
+        this.$message.error(this.$t('playlists.msg.rename_fail'))
       }
     },
 
     async publish(pl) {
       try {
         await publishPlaylist(pl.id)
-        this.$message.success(this.$t('content.msg.published'))
+        this.$message.success(this.$t('playlists.msg.published'))
         await this.loadPlaylists()
       } catch (e) {
-        this.$message.error(this.$t('content.msg.publish_fail'))
+        this.$message.error(this.$t('playlists.msg.publish_fail'))
       }
     },
 
     async setDefault(pl) {
       try {
         await setDefaultPlaylist(pl.id)
-        this.$message.success(this.$t('content.msg.set_default'))
+        this.$message.success(this.$t('playlists.msg.set_default'))
         await this.loadPlaylists()
       } catch (e) {
-        this.$message.error(this.$t('content.msg.set_default_fail'))
+        this.$message.error(this.$t('playlists.msg.set_default_fail'))
       }
     },
 
     async removePlaylist(pl) {
       try {
-        await this.$confirm(this.$t('content.dlg.confirm_delete_pl'), this.$t('content.btn.delete'), { type: 'warning' })
+        await this.$confirm(this.$t('playlists.dlg.confirm_delete_pl'), this.$t('playlists.btn.delete'), { type: 'warning' })
         await apiDeletePlaylist(pl.id)
-        this.$message.success(this.$t('content.msg.deleted'))
+        this.$message.success(this.$t('playlists.msg.deleted'))
         await this.loadPlaylists()
       } catch (e) {
-        this.$message.error(this.$t('content.msg.delete_fail'))
+        this.$message.error(this.$t('playlists.msg.delete_fail'))
       }
     },
 
@@ -448,7 +445,7 @@ export default {
         }))
         this.dirtyOrder = false
       } catch (e) {
-        this.$message.error(this.$t('content.msg.load_items_fail'))
+        this.$message.error(this.$t('playlists.msg.load_items_fail'))
         this.items = []
       } finally {
         this.loading.items = false
@@ -469,10 +466,10 @@ export default {
         fd.append('file', raw)
         if (type === 'image') fd.append('duration', '8')
         await createPlaylistItem(this.itemsDlg.playlist.id, fd)
-        this.$message.success(this.$t('content.msg.item_added'))
+        this.$message.success(this.$t('playlists.msg.item_added'))
         await this.loadItems()
       } catch (e) {
-        this.$message.error(this.$t('content.msg.upload_fail'))
+        this.$message.error(this.$t('playlists.msg.upload_fail'))
       } finally {
         this.creatingItem = false
       }
@@ -487,12 +484,12 @@ export default {
         fd.append('src', this.draft.url.src)
         if (this.draft.url.type === 'image') fd.append('duration', String(this.draft.url.duration || 8))
         await createPlaylistItem(this.itemsDlg.playlist.id, fd)
-        this.$message.success(this.$t('content.msg.item_added'))
+        this.$message.success(this.$t('playlists.msg.item_added'))
         this.ui.addUrlOpen = false
         this.draft.url = { type: 'image', src: '', duration: 8 }
         await this.loadItems()
       } catch (e) {
-        this.$message.error(this.$t('content.msg.add_url_fail'))
+        this.$message.error(this.$t('playlists.msg.add_url_fail'))
       } finally {
         this.creatingItem = false
       }
@@ -503,9 +500,9 @@ export default {
       this.$set(row, '_saving', true)
       try {
         await updatePlaylistItem(this.itemsDlg.playlist.id, row.id, { duration: row.duration })
-        this.$message.success(this.$t('content.msg.saved'))
+        this.$message.success(this.$t('playlists.msg.saved'))
       } catch (e) {
-        this.$message.error(this.$t('content.msg.save_fail'))
+        this.$message.error(this.$t('playlists.msg.save_fail'))
       } finally {
         this.$set(row, '_saving', false)
       }
@@ -513,12 +510,12 @@ export default {
 
     async deleteItem(row) {
       try {
-        await this.$confirm(this.$t('content.dlg.confirm_delete_item'), this.$t('content.btn.delete'), { type: 'warning' })
+        await this.$confirm(this.$t('playlists.dlg.confirm_delete_item'), this.$t('playlists.btn.delete'), { type: 'warning' })
         await deletePlaylistItem(this.itemsDlg.playlist.id, row.id)
-        this.$message.success(this.$t('content.msg.deleted'))
+        this.$message.success(this.$t('playlists.msg.deleted'))
         await this.loadItems()
       } catch (e) {
-        this.$message.error(this.$t('content.msg.delete_fail'))
+        this.$message.error(this.$t('playlists.msg.delete_fail'))
       }
     },
 
@@ -536,10 +533,10 @@ export default {
       try {
         const order = this.items.map(i => i.id)
         await reorderPlaylistItems(this.itemsDlg.playlist.id, { order })
-        this.$message.success(this.$t('content.msg.order_saved'))
+        this.$message.success(this.$t('playlists.msg.order_saved'))
         this.dirtyOrder = false
       } catch (e) {
-        this.$message.error(this.$t('content.msg.save_order_fail'))
+        this.$message.error(this.$t('playlists.msg.save_order_fail'))
       }
     },
 
@@ -548,10 +545,10 @@ export default {
       this.refreshing = true
       try {
         await refreshPlaylistVersion(this.itemsDlg.playlist.id)
-        this.$message.success(this.$t('content.msg.version_refreshed'))
+        this.$message.success(this.$t('playlists.msg.version_refreshed'))
         await this.loadPlaylists()
       } catch (e) {
-        this.$message.error(this.$t('content.msg.refresh_ver_fail'))
+        this.$message.error(this.$t('playlists.msg.refresh_ver_fail'))
       } finally {
         this.refreshing = false
       }

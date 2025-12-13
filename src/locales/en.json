@@ -128,6 +128,8 @@
     "create": "Add Screen",
     "edit": "Edit Screen",
     "details": "Screen Details",
+    "no_tvs": "There is no Screens connected Yet",
+    "check_tv": "Check your devices",
     "enrollment_codes": "Enrollment Codes"
   },
 
@@ -135,7 +137,74 @@
     "all": "All Playlists",
     "create": "Add Playlist",
     "edit": "Edit Playlist",
-    "details": "Playlist Details"
+    "details": "Playlist Details",
+    "new_playlist_ph": "New playlist name",
+    "btn": {
+      "refresh": "Refresh",
+      "rename": "Rename",
+      "publish": "Publish",
+      "set_default": "Set default",
+      "delete": "Delete",
+      "open": "Open",
+      "add_file": "Add File",
+      "add_url": "Add URL",
+      "cancel": "Cancel",
+      "add": "Add",
+      "save": "Save",
+      "close": "Close",
+      "save_order": "Save order",
+      "refresh_ver": "Refresh ver"
+    },
+    "playlists": "Playlists",
+    "items": "{n} items",
+    "ago_s": "{n}s ago",
+    "ago_m": "{n}m ago",
+    "ago_h": "{n}h ago",
+    "ago_d": "{n}d ago",
+    "published": "Published",
+    "default": "Default",
+    "empty_title": "No playlists yet",
+    "empty_sub": "Create a playlist using the form above.",
+    "dlg": {
+      "title_prefix": "Playlist: ",
+      "type": "Type",
+      "preview": "Preview",
+      "source": "Source",
+      "duration": "Duration",
+      "order": "Order",
+      "actions": "Actions",
+      "seconds": "sec",
+      "video_len": "video length",
+      "confirm_delete_item": "Delete this item?",
+      "confirm_delete_pl": "Delete this playlist? This cannot be undone.",
+      "rename_title": "Rename playlist",
+      "rename_prompt": "New name",
+      "image": "Image",
+      "video": "Video"
+    },
+    "msg": {
+      "renamed": "Renamed",
+      "published": "Published",
+      "set_default": "Set as default",
+      "deleted": "Deleted",
+      "item_added": "Item added",
+      "saved": "Saved",
+      "order_saved": "Order saved",
+      "version_refreshed": "Version refreshed",
+      "load_playlists_fail": "Failed to load playlists",
+      "load_items_fail": "Failed to load items",
+      "create_fail": "Failed to create playlist",
+      "rename_fail": "Failed to rename playlist",
+      "publish_fail": "Publish failed",
+      "set_default_fail": "Failed to set default",
+      "delete_fail": "Failed to delete playlist",
+      "upload_fail": "Upload failed",
+      "add_url_fail": "Add URL failed",
+      "save_fail": "Save failed",
+      "save_order_fail": "Failed to save order",
+      "refresh_ver_fail": "Failed to refresh version"
+    }
+
   },
 
   "contents": {
@@ -143,6 +212,7 @@
     "create": "Add Content",
     "edit": "Edit Content",
     "details": "Content Details"
+
   },
 
   "customers": {
@@ -214,7 +284,18 @@
   },
 
   "supervisors": {
-    "create_title": "Add Supervisor"
+    "create_title": "Add Supervisor",
+    "abilities" : {
+      "title": "Supervisor Abilities",
+      "hint": "Select the abilities this supervisor will have.",
+      "content_change": "Change Content",
+      "devices_assign": "Assign Devices",
+      "content_add": "Add Content",
+      "bulk_action": "Send Bulk Actions",
+      "change_content": "Change Content",
+      "assign_devices": "Assign Devices",
+      "add_content": "Add Content"
+    }
   },
 
   "packages": {
@@ -462,7 +543,16 @@
     "password": "Password",
     "confirm_password": "Confirm Password",
     "optional": "Optional",
-    "clear": "Clear"
+    "clear": "Clear",
+    "reset": "Reset",
+    "refresh": "Refresh",
+    "loading": "loading",
+    "select": "select",
+    "select_placeholder": "select...",
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
   },
   "validation": {
     "required": "This field is required",

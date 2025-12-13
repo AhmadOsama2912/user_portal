@@ -147,6 +147,21 @@ export default {
       }
     }
   },
+  computed: {
+    // Determine whether the current locale is RTL (Arabic).
+    isRTL() {
+      // Use Vue i18n locale if available, else fallback to localStorage where we persist the locale.
+      if (this.$i18n && this.$i18n.locale) {
+        return this.$i18n.locale === 'ar'
+      }
+      if (typeof window !== 'undefined') {
+        try {
+          return (localStorage.getItem('madar_locale') || 'ar') === 'ar'
+        } catch (e) { /* ignore */ }
+      }
+      return true
+    }
+  },
   created() { this.fetch() },
   methods: {
     async fetch() {
@@ -213,7 +228,7 @@ export default {
           this.dialogVisible = false
           this.fetch()
         } catch (e) {
-        this.$message.error(this.extractErr(e, this.$t('common.save') + ' failed'))
+          this.$message.error(this.extractErr(e, this.$t('common.save') + ' failed'))
         } finally {
           this.submitting = false
         }
@@ -244,21 +259,6 @@ export default {
       if (p === null || p === undefined || p === '') return '-'
       const n = Number(p)
       return Number.isFinite(n) ? n.toLocaleString() : p
-    }
-  },
-  computed: {
-    // Determine whether the current locale is RTL (Arabic).
-    isRTL() {
-      // Use Vue i18n locale if available, else fallback to localStorage where we persist the locale.
-      if (this.$i18n && this.$i18n.locale) {
-        return this.$i18n.locale === 'ar'
-      }
-      if (typeof window !== 'undefined') {
-        try {
-          return (localStorage.getItem('madar_locale') || 'ar') === 'ar'
-        } catch (e) { /* ignore */ }
-      }
-      return true
     }
   }
 }

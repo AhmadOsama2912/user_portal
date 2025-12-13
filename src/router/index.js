@@ -83,7 +83,7 @@ export const asyncRoutes = [
         component: () => import('@/views/screens/All.vue'),
         name: 'ScreensAll',
         meta: { title: 'routes.screens.all', roles: ['user'] }
-      },
+      }
       // Enrollment codes page removed from user portal
       // If you add more (e.g., Details), keep child paths relative (no leading slash)
       // {
@@ -109,14 +109,15 @@ export const asyncRoutes = [
         component: () => import('@/views/content/Playlists.vue'),
         name: 'Playlists',
         meta: { title: 'routes.content.playlists', roles: ['user'] }
-      },
-      {
-        path: 'media',
-        component: () => import('@/views/content/Media.vue'),
-        name: 'MediaLibrary',
-        // Use the existing app.menu.media translation key instead of routes.content.media
-        meta: { title: 'app.menu.media', roles: ['user'] }
       }
+      // ,
+      // {
+      //   path: 'media',
+      //   component: () => import('@/views/content/Media.vue'),
+      //   name: 'MediaLibrary',
+      //   // Use the existing app.menu.media translation key instead of routes.content.media
+      //   meta: { title: 'app.menu.media', roles: ['user'] }
+      // }
       // Additional content children can be added here
     ]
   },

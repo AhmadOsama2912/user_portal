@@ -1,15 +1,15 @@
 import request from '@/utils/request'
 
-// API wrapper for supervisors endpoints in the user portal
-
-/**
- * Create a new supervisor
- * @param {Object} data - Supervisor details (name, email, role, password, etc.)
- */
+// Create a new supervisor
 export const createSupervisor = (data) => request.post('/supervisors', data)
 
-/**
- * List supervisors (unused for now)
- * @param {Object} params - Query parameters
- */
-export const listSupervisors = (params) => request.get('/supervisors', { params })
+// List users (role filter handled by backend: ?role=supervisor|manager)
+export const listUsers = (params = {}) => request.get('/supervisors', { params })
+
+// Update supervisor
+export const updateSupervisor = (id, data) => request.put(`/supervisors/${id}`, data)
+
+// Backward-compatible aliases
+export const listSupervisors = (params = {}) => listUsers({ ...params, role: 'supervisor' })
+export const fetchSupervisors = listSupervisors
+export const fetchManagers = (params = {}) => listUsers({ ...params, role: 'manager' })

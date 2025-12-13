@@ -187,20 +187,20 @@ export default {
       const total = (p && p.meta && typeof p.meta.total !== 'undefined') ? Number(p.meta.total) : rows.length
       return { rows, total }
     },
-  computed: {
+    computed: {
     // Determine whether the current locale is RTL (Arabic).
-    isRTL() {
-      if (this.$i18n && this.$i18n.locale) {
-        return this.$i18n.locale === 'ar'
+      isRTL() {
+        if (this.$i18n && this.$i18n.locale) {
+          return this.$i18n.locale === 'ar'
+        }
+        if (typeof window !== 'undefined') {
+          try {
+            return (localStorage.getItem('madar_locale') || 'ar') === 'ar'
+          } catch (e) { /* ignore */ }
+        }
+        return true
       }
-      if (typeof window !== 'undefined') {
-        try {
-          return (localStorage.getItem('madar_locale') || 'ar') === 'ar'
-        } catch (e) { /* ignore */ }
-      }
-      return true
-    }
-  },
+    },
     formatDate(v) {
       if (!v) return ''
       try { return new Date(v).toLocaleString() } catch (_) { return v }
